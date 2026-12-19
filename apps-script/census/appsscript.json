@@ -1,0 +1,1 @@
+{"dependencies":{"enabledAdvancedServices":[{"serviceId":"drive","userSymbol":"Drive","version":"v2"}]},"exceptionLogging":"STACKDRIVER","oauthScopes":["https://www.googleapis.com/auth/drive.metadata.readonly","https://www.googleapis.com/auth/script.send_mail","https://www.googleapis.com/auth/userinfo.email"],"runtimeVersion":"V8","timeZone":"UTC"}

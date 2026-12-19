@@ -1,0 +1,9 @@
+{
+  "_note": "Example taxonomy. Rules not listed do not exist: root files matching nothing propose NO-MATCH, by design. Replace destinationFolderId with your own folder IDs.",
+  "rules": [
+    {"ruleId": "R1-LEGAL-DOCS", "match": {"nameContains": ["contract", "agreement"]},
+     "destinationFolderId": "YOUR_FOLDER_ID", "destinationLabel": "Legal Docs"},
+    {"ruleId": "R2-RECEIPTS", "match": {"nameContains": ["receipt", "invoice"]},
+     "destinationFolderId": "YOUR_FOLDER_ID", "destinationLabel": "Receipts"}
+  ]
+}
