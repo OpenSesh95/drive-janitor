@@ -2,6 +2,8 @@
 
 🎯 **TL;DR** — A consent-first janitor for Google Drive: it censuses everything, auto-moves only the obvious, and turns everything else into a numbered proposal for your approval. Dry-run by default. It cannot delete anything — there is no destructive call in the code, and the test suite proves it.
 
+> Extracted from a running personal agent-infrastructure system; scrubbed, fresh history where noted. Published Dec 2026.
+
 **🧭 What it does · 3 commands**
 - **Census** (read-only) — full metadata enumeration; duplicates by checksum, probable duplicates, orphans, protected-tree counts, folder-depth findings (cap 3). Checkpoints after every page; an interrupted run resumes.
 - **Janitor** (bounded writes) — auto-moves only files that are loose at root or in staging, match exactly one taxonomy rule, land in a live unprotected folder at depth ≤ 3, are unshared and owned, need no rename, and have no same-named sibling at the destination. Everything else proposes.
