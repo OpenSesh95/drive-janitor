@@ -1,0 +1,18 @@
+# credentials & secrets — never commit
+credentials*.json
+token*.json
+*.pem
+*.key
+.env
+.env.*
+service-account*.json
+# runtime state / logs (contain your file names)
+state.json
+execution-log.jsonl
+proposals.md
+proposals/
+config/taxonomy.json
+config/target-map.json
+config/seats-manifest.json
+__pycache__/
+*.pyc
