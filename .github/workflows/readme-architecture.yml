@@ -1,0 +1,35 @@
+name: readme-architecture
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: README opens on an Architecture diagram
+        shell: python3 {0}
+        run: |
+          # Standard: an '## ... Architecture' section within the first three
+          # '##' sections of README.md, holding a ```mermaid diagram.
+          import pathlib, re, sys
+          lines = pathlib.Path("README.md").read_text(encoding="utf-8").splitlines()
+          h2, fenced = [], False
+          for i, line in enumerate(lines):
+              if line.lstrip().startswith("```"):
+                  fenced = not fenced
+              elif not fenced and line.startswith("## "):
+                  h2.append(i)
+          arch = [i for i in h2 if re.search(r"architecture", lines[i], re.I)]
+          if not arch:
+              sys.exit("README.md has no '## Architecture' section")
+          pos = h2.index(arch[0])
+          if pos > 2:
+              sys.exit(f"Architecture is section {pos + 1}; keep it within the first three")
+          end = next((i for i in h2 if i > arch[0]), len(lines))
+          if not any(l.strip() == "```mermaid" for l in lines[arch[0]:end]):
+              sys.exit("Architecture section has no mermaid diagram")
+          print("README architecture diagram: ok")
